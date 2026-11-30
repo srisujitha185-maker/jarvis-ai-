@@ -1,0 +1,14 @@
+
+{
+  "name": "jarvis-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "*",
+    "express": "*",
+    "cors": "*"
+  }
+}

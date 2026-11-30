@@ -89,5 +89,24 @@ $('mic').onclick = () => {
 </script>`;
 
 app.get('/', (req, res) => res.send(page));
+app.post('/chat', async (req, res) => {
+  try {
+    const past = Array.isArray(req.body.history) ? req.body.history.slice(-20) : [];
+    const contents = past.map(m => ({
+      role: m.role === 'model' ? 'model' : 'user',
+      parts: [{ text: String(m.text).slice(0, 4000) }]
+    }));
+    contents.push({ role: 'user', parts: [{ text: String(req.body.message).slice(0, 2000) }] });
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.5-flash',
+      contents,
+      config: { systemInstruction: 'You are Jarvis, a helpful assistant. Reply briefly in Tamil.' }
+    });
+    res.json({ ok: true, reply: response.text });
+  } catch (e) {
+    console.error(e.message);
+    res.json({ ok: false, reply: 'Error வந்தது. சிறிது நேரம் கழித்து முயற்சிக்கவும்.' });
+  }
+});
 
-app.post('/chat', async (req, res
+app.listen(process.env.PORT || 3000, () => console.log('Jarvis running'));

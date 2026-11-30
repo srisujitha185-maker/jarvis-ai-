@@ -49,7 +49,7 @@ app.get('/', (req, res) => res.send(page));
 app.post('/chat', async (req, res) => {
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
+      model: 'gemini-3.5-flash',
       contents: String(req.body.message).slice(0, 2000),
       config: { systemInstruction: 'You are Jarvis, a helpful assistant. Reply briefly in Tamil.' }
     });
